@@ -21,6 +21,13 @@
 			"command": "rtk proxy bun run --cwd apps/driver-salary-slip dev --port 3103",
 			"isBackground": true,
 			"problemMatcher": []
+		},
+		{
+			"label": "Fuel Receipt preview",
+			"type": "shell",
+			"command": "rtk proxy bun run --cwd apps/fuel-receipt dev --port 3104",
+			"isBackground": true,
+			"problemMatcher": []
 		}
 	]
 }

@@ -18,16 +18,18 @@ export const tools: Tool[] = [
     status: 'live',
     href: '/driver-salary-slip',
   },
-  comingSoon({
-    id: 'petrol-receipt',
-    name: 'Petrol & Fuel Receipt',
+  {
+    id: 'fuel-receipt',
+    name: 'Fuel Receipt',
     description:
-      'Thermal register cash memos featuring fuel volume (litres), VAT/GST breakdowns, pump merchant IDs, and vehicle odometer fields.',
+      'Prepare a petrol or diesel receipt in an Indian fuel station layout, with litres worked out from the rate, a Fuel Company logo, and thermal, dot-matrix or cash memo templates.',
     category: 'expense-proof',
-    format: '80MM THERMAL',
+    format: 'THERMAL · A6',
     icon: 'fuel',
     order: 2,
-  }),
+    status: 'live',
+    href: '/fuel-receipt',
+  },
   comingSoon({
     id: 'rent-receipt',
     name: 'House Rent Receipt',

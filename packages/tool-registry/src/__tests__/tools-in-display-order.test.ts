@@ -52,7 +52,7 @@ describe('toolsInDisplayOrder', () => {
 
   test('rejects runtime coming-soon navigation, including undefined', () => {
     for (const href of ['https://generator.example.test', undefined]) {
-      const invalid = { ...tools[1], href } as unknown as Tool;
+      const invalid = { ...tools[2], href } as unknown as Tool;
       expect(() => toolsInDisplayOrder([invalid])).toThrow();
     }
   });

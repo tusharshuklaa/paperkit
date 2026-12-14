@@ -12,7 +12,7 @@ const test = base.extend<{ browserHealth: undefined }>({
   ],
 });
 
-const toolNames = ['Driver Salary Slip', 'Petrol & Fuel Receipt', 'House Rent Receipt'];
+const toolNames = ['Driver Salary Slip', 'Fuel Receipt', 'House Rent Receipt'];
 const amounts = ['₹18,500.00', '₹4,560.00', '₹1,240.00', '-₹2,000.00', '₹22,300.00'];
 const sampleName = 'Illustrative Driver salary slip';
 
@@ -79,7 +79,11 @@ test('approved shell content, Catalog availability, and real anchors', async ({ 
   await expect(
     cards.first().getByRole('link', { name: 'Open Driver Salary Slip' }),
   ).toHaveAttribute('href', '/driver-salary-slip');
-  for (const card of await cards.all().then((items) => items.slice(1))) {
+  await expect(cards.nth(1).getByRole('link', { name: 'Open Fuel Receipt' })).toHaveAttribute(
+    'href',
+    '/fuel-receipt',
+  );
+  for (const card of await cards.all().then((items) => items.slice(2))) {
     await expect(card.getByText('Coming Soon', { exact: true })).toBeVisible();
     await expect(card.getByRole('link')).toHaveCount(0);
     await expect(card.getByRole('button')).toHaveCount(0);
@@ -164,6 +168,36 @@ test('integrated driver tool fills and prints a receipt', async ({ page }) => {
   await page.getByRole('button', { name: 'Print receipt' }).click();
   await page.getByRole('button', { name: 'Just Print' }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('test-printed'))).toBe('yes');
+});
+
+test('live fuel tool shares navigation, fills a receipt, and prints only the receipt', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.print = () => localStorage.setItem('test-printed', 'yes');
+  });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Open Fuel Receipt' }).click();
+  await expect(page).toHaveURL(/\/fuel-receipt$/);
+  const header = page.getByRole('banner');
+  await expect(header.getByRole('link', { name: 'PaperKit home' })).toHaveAttribute('href', '/');
+  await expect(header.getByText('Fuel Receipt')).toBeVisible();
+  await expect(page.getByLabel('Date', { exact: true })).not.toHaveValue('2000-01-01');
+  await page.getByLabel('Station name', { exact: true }).fill('SHREE GANESH FUELS');
+  await page.getByLabel('Address', { exact: true }).fill('PLOT 12, RING ROAD, NEW DELHI');
+  await page.getByLabel('Number', { exact: true }).fill('K4521');
+  await page.getByLabel('Rate (Rs per litre)', { exact: true }).fill('98.25');
+  await page.getByLabel('Amount (Rs)', { exact: true }).fill('500');
+  const sheet = page.locator('.receipt-sheet');
+  await expect(sheet).toContainText('SHREE GANESH FUELS');
+  await expect(sheet).toContainText('5.09');
+  await expect(sheet.locator('img').first()).toHaveJSProperty('complete', true);
+  await page.getByRole('button', { name: 'Print' }).click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('test-printed'))).toBe('yes');
+  await page.emulateMedia({ media: 'print' });
+  await expect(header).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Download PDF' })).toBeHidden();
+  await expect(sheet).toBeVisible();
 });
 
 test('system theme and persistent native toggle preserve visible content and amounts', async ({

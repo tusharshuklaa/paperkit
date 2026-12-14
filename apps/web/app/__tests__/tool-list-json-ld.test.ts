@@ -10,7 +10,7 @@ afterEach(() => {
 
 test('omits JSON-LD without an origin or without live Tools', () => {
   expect(toolListJsonLd()).toBeUndefined();
-  tools.splice(0, 1);
+  tools.splice(0, 2);
   expect(toolListJsonLd(new URL('https://shell.example.test'))).toBeUndefined();
 });
 
@@ -37,7 +37,7 @@ test('publishes only synthetic live Tools in stable display order', () => {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     url: 'https://shell.example.test/',
-    itemListElement: [tools[0], earlier, later].map((tool, index) => ({
+    itemListElement: [tools[0], tools[1], earlier, later].map((tool, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: tool.name,

@@ -1,0 +1,37 @@
+import { expect, test } from '@playwright/test';
+import { fillReceipt } from './fixtures/fill-receipt';
+
+test('form navigation retains edits and reveals hidden validation errors', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByLabel('Date', { exact: true })).not.toHaveValue('2000-01-01');
+  const station = page.getByRole('tab', { name: 'Station' });
+  const transaction = page.getByRole('tab', { name: 'Transaction' });
+  const appearance = page.getByRole('tab', { name: 'Appearance' });
+  await expect(station).toHaveAttribute('aria-selected', 'true');
+  const address = page.getByLabel('Address', { exact: true });
+  await address.fill('Ring Road');
+  await page.locator('summary:text-is("Fuel Station")').press('Enter');
+  await expect(address).toBeHidden();
+  await station.press('ArrowRight');
+  await expect(transaction).toBeFocused();
+  await expect(page.getByRole('tabpanel', { name: 'Transaction' })).toBeVisible();
+  await transaction.press('End');
+  await expect(appearance).toBeFocused();
+  await appearance.press('Home');
+  await expect(address).toBeHidden();
+  await station.press('ArrowLeft');
+  await expect(appearance).toBeFocused();
+  await page.getByRole('button', { name: 'Keep draft' }).click();
+  await expect(station).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByLabel('Station name', { exact: true })).toBeFocused();
+  await expect(address).toHaveValue('Ring Road');
+  await fillReceipt(page);
+  const date = page.getByLabel('Date', { exact: true });
+  await date.fill('');
+  await page.locator('summary:text-is("Time")').press('Space');
+  await expect(date).toBeHidden();
+  await station.click();
+  await page.getByRole('button', { name: 'Print', exact: true }).click();
+  await expect(transaction).toHaveAttribute('aria-selected', 'true');
+  await expect(date).toBeFocused();
+});

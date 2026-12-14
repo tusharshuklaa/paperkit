@@ -4,7 +4,8 @@
     "lib": ["dom", "dom.iterable", "esnext"],
     "paths": {
       "@/*": ["./src/*"],
-      "@driver/*": ["../driver-salary-slip/*"]
+      "@driver/*": ["../driver-salary-slip/*"],
+      "@fuel/*": ["../fuel-receipt/*"]
     },
     "incremental": true
   },
