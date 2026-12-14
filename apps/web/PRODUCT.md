@@ -22,7 +22,7 @@ Tool-specific code owns generation; one PaperKit deployment hosts the platform a
 
 ## Capabilities and Constraints
 
-Driver Salary Slip is Live locally; fuel-receipt and rent-receipt Tools remain Coming Soon.
+Driver Salary Slip and Fuel Receipt are Live locally; the rent-receipt Tool remains Coming Soon.
 Sample documents are illustrations, not generated outputs or working generators.
 Do not invent customer proof, availability, pricing, privacy guarantees, or performance claims.
 Keep financial sample values deterministic and arithmetically correct.

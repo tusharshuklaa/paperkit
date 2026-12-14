@@ -62,12 +62,13 @@ try {
   );
   assert.equal(structured['@type'], 'ItemList');
   assert.equal(structured.url, `${origin}/`);
-  assert.equal(structured.itemListElement.length, 2);
+  assert.equal(structured.itemListElement.length, 3);
   assert.equal(structured.itemListElement[0].url, `${origin}/driver-salary-slip`);
-  assert.equal(structured.itemListElement[1].url, destination);
-  assert.equal(structured.itemListElement[1].name, 'Synthetic HTTP fixture');
+  assert.equal(structured.itemListElement[1].url, `${origin}/fuel-receipt`);
+  assert.equal(structured.itemListElement[2].url, destination);
+  assert.equal(structured.itemListElement[2].name, 'Synthetic HTTP fixture');
   const catalog = page.getByRole('region', { name: "For life's paperwork." });
-  assert.equal(await catalog.getByText('Coming Soon', { exact: true }).count(), 2);
+  assert.equal(await catalog.getByText('Coming Soon', { exact: true }).count(), 1);
   assert.equal(
     await catalog.getByRole('link', { name: 'Open Synthetic HTTP fixture' }).getAttribute('href'),
     destination,
@@ -81,7 +82,12 @@ try {
       ),
     await sitemap.text(),
   );
-  assert.deepEqual(locations, [`${origin}/`, `${origin}/driver-salary-slip`, destination]);
+  assert.deepEqual(locations, [
+    `${origin}/`,
+    `${origin}/driver-salary-slip`,
+    `${origin}/fuel-receipt`,
+    destination,
+  ]);
   const toolResponse = await page.goto('http://127.0.0.1:3103/driver-salary-slip');
   assert.equal(toolResponse?.status(), 200);
   assert.equal(
@@ -91,6 +97,12 @@ try {
   assert.equal(
     await page.locator('meta[property="og:url"]').getAttribute('content'),
     `${origin}/driver-salary-slip`,
+  );
+  const fuelResponse = await page.goto('http://127.0.0.1:3103/fuel-receipt');
+  assert.equal(fuelResponse?.status(), 200);
+  assert.equal(
+    await page.locator('link[rel="canonical"]').getAttribute('href'),
+    `${origin}/fuel-receipt`,
   );
   console.log(
     'PASS configured-origin HTTP metadata, sitemap, registry-driven discovery and Live-only JSON-LD',

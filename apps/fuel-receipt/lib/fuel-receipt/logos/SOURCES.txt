@@ -1,0 +1,10 @@
+Bundled Fuel Company logos: ink-on-transparent grayscale PNG, at most 400 px wide, rasterised once from the sources below.
+
+iocl.png     Wikimedia Commons "Indian Oil Logo.svg"
+bpcl.png     Wikimedia Commons "Bharat Petroleum logo.svg"
+hpcl.png     Wikimedia Commons "Hindustan Petroleum logo.svg"
+shell.png    Wikimedia Commons "Shell wordmark 2019.svg" (wordmark, no pecten)
+nayara.png   Plain text wordmark. No Nayara logo file exists on Wikimedia Commons.
+jio-bp.png   Plain text wordmark. No Jio-bp logo file exists on Wikimedia Commons.
+
+Company names and logos are trademarks of their owners. PaperKit is not affiliated with them.

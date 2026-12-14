@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { CATEGORY_LABELS, tools } from '@repo/tool-registry';
 
-test('ships the live driver tool and two Coming Soon tools', () => {
+test('ships the live driver and fuel tools and one Coming Soon tool', () => {
   expect(tools).toEqual([
     {
       id: 'salary-slip',
@@ -16,15 +16,16 @@ test('ships the live driver tool and two Coming Soon tools', () => {
       href: '/driver-salary-slip',
     },
     {
-      id: 'petrol-receipt',
-      name: 'Petrol & Fuel Receipt',
+      id: 'fuel-receipt',
+      name: 'Fuel Receipt',
       description:
-        'Thermal register cash memos featuring fuel volume (litres), VAT/GST breakdowns, pump merchant IDs, and vehicle odometer fields.',
+        'Prepare a petrol or diesel receipt in an Indian fuel station layout, with litres worked out from the rate, a Fuel Company logo, and thermal, dot-matrix or cash memo templates.',
       category: 'expense-proof',
-      format: '80MM THERMAL',
+      format: 'THERMAL · A6',
       icon: 'fuel',
       order: 2,
-      status: 'coming-soon',
+      status: 'live',
+      href: '/fuel-receipt',
     },
     {
       id: 'rent-receipt',
@@ -43,7 +44,7 @@ test('ships the live driver tool and two Coming Soon tools', () => {
     'expense-proof': 'Expense Proof',
     'tax-exemption': 'Tax Exemption · 10(13A)',
   });
-  for (const tool of tools.slice(1)) {
+  for (const tool of tools.slice(2)) {
     expect(tool).not.toHaveProperty('href');
   }
 });

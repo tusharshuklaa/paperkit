@@ -24,7 +24,8 @@ const origin = canonicalOrigin();
 
 export const metadata: Metadata = {
   title: 'PaperKit | Everyday document tools',
-  description: 'Create a driver salary slip and explore upcoming fuel and rent receipt tools.',
+  description:
+    'Create a driver salary slip or a fuel receipt, and explore the upcoming rent receipt tool.',
   ...(origin
     ? {
         metadataBase: origin,
